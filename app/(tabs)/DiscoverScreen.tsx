@@ -29,8 +29,8 @@ interface UserRecord {
 }
 
 const searchClient = algoliasearch(
-  'BENF09JW6G',
-  'ed224231c3cf4093c5e9e84143c26025'
+  'XXX',
+  'XXXXX'
 );
 
 const SearchResults: React.FC = () => {
@@ -116,12 +116,12 @@ const SearchPageContent: React.FC<SearchPageContentProps> = ({ isKeyboardVisible
         { text: 'Cancel', style: 'cancel' }
     ]);
 
-  const fetchUsersAtPark = async (poi_id: number) => {
+  const fetchUsersAtPark = async (XXX: number) => {
     setIsLoading(true);
     try {
         const response = await fetch(
-            'https://p5z0ws7ybg.execute-api.us-east-1.amazonaws.com/users/fetchUsersAtPoi',
-            { method: 'POST', body: JSON.stringify({ poi_id }) }
+            'XXX',
+            { method: 'XXX', body: JSON.stringify({ XXX }) }
         );
         const data = await response.json();
 
@@ -143,13 +143,13 @@ const SearchPageContent: React.FC<SearchPageContentProps> = ({ isKeyboardVisible
     }
   };
 
-  const fetchUsersPlanningPoi = async (poi_id: number) => {
+  const fetchUsersPlanningPoi = async (XXX: number) => {
     setUserPlanned(false); 
     setIsLoadingPlan(true);
     try {
         const response = await fetch(
-            'https://p5z0ws7ybg.execute-api.us-east-1.amazonaws.com/users/fetchUsersPlanningPoi',
-            { method: 'POST', body: JSON.stringify({ poi_id }) }
+            'XXX',
+            { method: 'XXX', body: JSON.stringify({ XXX }) }
         );
         const data = await response.json();
 
@@ -177,16 +177,16 @@ const SearchPageContent: React.FC<SearchPageContentProps> = ({ isKeyboardVisible
 
   const handlePlanActivity = async () => {
     const payload = {
-        user_id: userData.user_id,
-        sport_id: sportId,
-        poi_id: selectedPark?.poi_id,
-        planned_time: toMySQLDateTime(date)
+        XXX: userData.user_id,
+        XXX: sportId,
+        XXX: selectedPark?.poi_id,
+        XXX: toMySQLDateTime(date)
     };
-    const fullAPIUrl = 'https://p5z0ws7ybg.execute-api.us-east-1.amazonaws.com/activities/planActivity'
+    const fullAPIUrl = 'XXX'
     try {
         const response = await fetch(
             fullAPIUrl,
-            { method: 'POST', body: JSON.stringify(payload) }
+            { method: 'XXX', body: JSON.stringify(payload) }
         )
         const data = await response.json();
 
@@ -205,15 +205,15 @@ const SearchPageContent: React.FC<SearchPageContentProps> = ({ isKeyboardVisible
 
     const startActivity = async () => {
         const payload = {
-            user_id: userData.user_id,
-            sport_id: sportId,
-            poi_id: selectedPark?.poi_id,
-            start_time: toMySQLDateTime(new Date())
+            XXX: userData.user_id,
+            XXX: sportId,
+            XXX: selectedPark?.poi_id,
+            XXX: toMySQLDateTime(new Date())
         };
         try {
             const response = await fetch(
-                'https://p5z0ws7ybg.execute-api.us-east-1.amazonaws.com/activities/startActivity',
-                { method: 'POST', body: JSON.stringify(payload) }
+                'XXX',
+                { method: 'XXX', body: JSON.stringify(payload) }
             );
             const data = await response.json();
 
@@ -285,11 +285,6 @@ const SearchPageContent: React.FC<SearchPageContentProps> = ({ isKeyboardVisible
           <SearchResults />
         ) : !isKeyboardVisible ? (
           <ScrollView>
-            {/* <View style={styles.sectionHeader}>
-              <Text_K style={styles.sectionTitle}>
-                Parks in your area
-              </Text_K>
-            </View> */}
             <ScrollView>
               <View style={{ alignItems: 'center' }}>
                   {allParks.map(park => (
@@ -299,37 +294,6 @@ const SearchPageContent: React.FC<SearchPageContentProps> = ({ isKeyboardVisible
                   ))}
               </View>
             </ScrollView>
-
-            {/* <View style={styles.sectionHeader}>
-              <Text_K style={styles.sectionTitle}>
-                Discover Local Athletes
-              </Text_K>
-            </View>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              <View style={styles.profileWrapper}>
-                <ProfilePicture source={require('@/assets/images/klogosmall.png')} size={105} />
-              </View>
-              <View style={styles.profileWrapper}>
-                <ProfilePicture source={require('@/assets/images/klogosmall.png')} size={105} />
-              </View>
-              <View style={styles.profileWrapper}>
-                <ProfilePicture source={require('@/assets/images/klogosmall.png')} size={105} />
-              </View>
-              <View style={styles.profileWrapper}>
-                <ProfilePicture source={require('@/assets/images/klogosmall.png')} size={105} />
-              </View>
-            </ScrollView>
-
-            <View style={styles.sectionHeader}>
-              <Text_K style={styles.sectionTitle}>
-                Popular sports in your area
-              </Text_K>
-            </View>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-              <View style={[styles.sportCard, { backgroundColor: '#f87171' }]} />
-              <View style={[styles.sportCard, { backgroundColor: '#60a5fa' }]} />
-              <View style={[styles.sportCard, { backgroundColor: '#34d399' }]} />
-            </ScrollView> */}
           </ScrollView>
         ) : (
           <View />
